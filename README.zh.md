@@ -1,6 +1,6 @@
 # Kourovka 11.63 · 带挠单关系群中的自由子群
 
-[English](README.md) · [英文论文 PDF](paper/moldavanskii-11-63.pdf) · [中文完整证明](docs/proof.zh.md)
+[English](README.md) · [Zenodo 预印本 · DOI 10.5281/zenodo.24855517](https://doi.org/10.5281/zenodo.24855517) · [英文论文 PDF](paper/moldavanskii-11-63.pdf) · [中文完整证明](docs/proof.zh.md)
 
 **答案是肯定的。** 设单关系群 $G$ 含非平凡有限阶元，$N$ 为其全部有限阶元生成的子群。每个满足 $H\cap N=1$ 的子群 $H$ 都是自由群。原题对 $H$ 和 $G$ 的生成元个数均不作限制。D. I. Moldavanskiĭ 于 1990 年提出此题。[编辑方题面，第 54 页](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt.pdf#page=54)
 
