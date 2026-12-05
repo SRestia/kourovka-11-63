@@ -15,3 +15,5 @@ With elan and Python 3 installed, run `lake exe cache get` and `python tools/ver
 ## Working paper and review
 
 Shuo Zhang (SRestia) coordinated and publishes the project. Claude Fable 5.2 developed the proof and formalization. Codex checked the proof, prepared the English manuscript and packaged the sources. This is a public working paper with project-arranged AI reviews. [Independent check](verification/review.md) · [Literature search](verification/literature-check.md) · [Contributions](verification/provenance.md)
+
+[Native Windows rebuild](verification/public-clone-windows.txt) · [Linux rebuild](verification/public-clone-linux.txt)

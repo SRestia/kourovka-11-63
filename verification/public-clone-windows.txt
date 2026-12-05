@@ -1,0 +1,138 @@
+Fresh HTTPS clone of https://github.com/SRestia/kourovka-11-63.git; pinned dependency cache reused.
+Platform: Windows AMD64
+$ git rev-parse HEAD
+23175ee63b039e210e81a936c9bdb0d5bcc6a2f8
+$ lake env lean --version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ git -C .lake/packages/mathlib rev-parse HEAD
+0df444a360eaa60ab8c11dca51a86af692955474
+All listed checksums match.
+$ lake build
+✔ [8706/8726] Built Moldavanskii1163.Statement (252s)
+✔ [8707/8726] Built Moldavanskii1163.Hypotheses (252s)
+✔ [8708/8726] Built Moldavanskii1163.Homological (252s)
+✔ [8709/8726] Built Moldavanskii1163.Fox (252s)
+✔ [8710/8726] Built Moldavanskii1163.Splitting (18s)
+✔ [8711/8726] Built Moldavanskii1163.SanityGroup (19s)
+✔ [8712/8726] Built Moldavanskii1163.SanityModule (19s)
+✔ [8713/8726] Built Moldavanskii1163.Root (19s)
+✔ [8714/8726] Built Moldavanskii1163.RepModule (20s)
+✔ [8715/8726] Built Moldavanskii1163.Complex (15s)
+✔ [8716/8726] Built Moldavanskii1163.Torsion (17s)
+✔ [8717/8726] Built Moldavanskii1163.ExactInt (17s)
+✔ [8718/8726] Built Moldavanskii1163.Equivariant (17s)
+✔ [8719/8726] Built Moldavanskii1163.Reduction (17s)
+✔ [8720/8726] Built Moldavanskii1163.ExactModP (17s)
+✔ [8721/8726] Built Moldavanskii1163.SanityFox (19s)
+✔ [8722/8726] Built Moldavanskii1163.Core (15s)
+✔ [8723/8726] Built Moldavanskii1163.FinalGeneral (16s)
+✔ [8724/8726] Built Moldavanskii1163.Final (16s)
+✔ [8725/8726] Built Moldavanskii1163 (15s)
+Build completed successfully (8726 jobs).
+$ lake env lean tools/Audit.lean
+answer : KMS → RelationModuleSequence → LyndonIdentity → DunwoodySerre → KuroshSubgroup → OriginalQuestion
+answer_of_mulEquiv : KMS →
+  RelationModuleSequence →
+    LyndonIdentity →
+      DunwoodySerre →
+        KuroshSubgroup →
+          ∀ {G : Type u_2} [inst : Group G] {X : Type u_1} (s : FreeGroup X) (e : G ≃* PresentedGroup {s}),
+            (∃ g, g ≠ 1 ∧ IsOfFinOrder g) →
+              ∀ (H : Subgroup G), H ⊓ Subgroup.closure {g | IsOfFinOrder g} = ⊥ → IsFreeGroup ↥H
+answer' : KMSGeneral → RelationModuleSequence → LyndonIdentityGeneral → DunwoodySerre → OriginalQuestion
+answer'_of_mulEquiv : KMSGeneral →
+  RelationModuleSequence →
+    LyndonIdentityGeneral →
+      DunwoodySerre →
+        ∀ {G : Type u_2} [inst : Group G] {X : Type u_1} (s : FreeGroup X) (e : G ≃* PresentedGroup {s}),
+          (∃ g, g ≠ 1 ∧ IsOfFinOrder g) →
+            ∀ (H : Subgroup G), H ⊓ Subgroup.closure {g | IsOfFinOrder g} = ⊥ → IsFreeGroup ↥H
+def Moldavanskii1163.KMSGeneral.{u} : Prop :=
+∀ (X : Type u) (r : FreeGroup X) (n : ℕ), r ≠ 1 → ¬IsProperPower r → 1 ≤ n → KMSAt r n
+def Moldavanskii1163.LyndonIdentityGeneral.{u} : Prop :=
+∀ (X : Type u) (r : FreeGroup X) (n : ℕ), r ≠ 1 → ¬IsProperPower r → 1 ≤ n → LyndonIdentityAt r n
+def Moldavanskii1163.OriginalQuestion.{u} : Prop :=
+∀ (X : Type u) (s : FreeGroup X),
+  (∃ g, g ≠ 1 ∧ IsOfFinOrder g) →
+    ∀ (H : Subgroup (PresentedGroup {s})), H ⊓ Subgroup.closure {g | IsOfFinOrder g} = ⊥ → IsFreeGroup ↥H
+def Moldavanskii1163.KMSAt.{u} : {X : Type u} → FreeGroup X → ℕ → Prop :=
+fun {X} r n =>
+  orderOf ((PresentedGroup.mk {r ^ n}) r) = n ∧
+    ∀ (g : OneRel (r ^ n)), IsOfFinOrder g → ∃ c k, g = c * (PresentedGroup.mk {r ^ n}) r ^ k * c⁻¹
+def Moldavanskii1163.KMS.{u} : Prop :=
+∀ (X : Type u) [Finite X] (r : FreeGroup X) (n : ℕ), r ≠ 1 → IsCycRed r → ¬IsProperPower r → 1 ≤ n → KMSAt r n
+def Moldavanskii1163.RelationModuleSequenceAt.{u} : {X : Type u} → Set (FreeGroup X) → Prop :=
+fun {X} rels =>
+  ∀ (D : FreeGroup X → X →₀ MonoidAlgebra ℤ (PresentedGroup rels)),
+    (∀ (x : X), D (FreeGroup.of x) = fun₀ | x => 1) →
+      (∀ (u v : FreeGroup X),
+          D (u * v) = D u + (MonoidAlgebra.of ℤ (PresentedGroup rels)) ((PresentedGroup.mk rels) u) • D v) →
+        (∀ w ∈ Subgroup.normalClosure rels, D w = 0 → w ∈ ⁅Subgroup.normalClosure rels, Subgroup.normalClosure rels⁆) ∧
+          ∀ (v : X →₀ MonoidAlgebra ℤ (PresentedGroup rels)),
+            (v.sum fun x a => a * ((MonoidAlgebra.of ℤ (PresentedGroup rels)) (PresentedGroup.of x) - 1)) = 0 →
+              ∃ w ∈ Subgroup.normalClosure rels, D w = v
+def Moldavanskii1163.RelationModuleSequence.{u} : Prop :=
+∀ (X : Type u) (rels : Set (FreeGroup X)), RelationModuleSequenceAt rels
+def Moldavanskii1163.LyndonIdentityAt.{u} : {X : Type u} → FreeGroup X → ℕ → Prop :=
+fun {X} r n =>
+  ∀ (L : List (FreeGroup X × ℤ)),
+    (List.map (fun p => (p.1 * r ^ n * p.1⁻¹) ^ p.2) L).prod ∈ ⁅relKer (r ^ n), relKer (r ^ n)⁆ →
+      (List.map (fun p => fun₀ | ↑((PresentedGroup.mk {r ^ n}) p.1) => p.2) L).sum = 0
+def Moldavanskii1163.LyndonIdentity.{u} : Prop :=
+∀ (X : Type u) [Finite X] (r : FreeGroup X) (n : ℕ),
+  r ≠ 1 → IsCycRed r → ¬IsProperPower r → 1 ≤ n → LyndonIdentityAt r n
+def Moldavanskii1163.DunwoodySerre.{u} : Prop :=
+∀ (k : Type) [inst : CommRing k] [Nontrivial k] (H : Type u) [inst_2 : Group H],
+  (∀ (h : H), IsOfFinOrder h → h = 1) → Module.Projective (MonoidAlgebra k H) ↥(augIdeal k H) → IsFreeGroup H
+def Moldavanskii1163.KuroshSubgroupAt.{u} : {A B : Type u} →
+  [inst : Group A] → [inst_1 : Group B] → Subgroup (Monoid.Coprod A B) → Prop :=
+fun {A B} [Group A] [Group B] H =>
+  ∃ ι K,
+    (∀ (i : ι),
+        IsFreeGroup ↥(K i) ∨
+          (∃ g, K i = H ⊓ Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) Monoid.Coprod.inl.range) ∨
+            ∃ g, K i = H ⊓ Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) Monoid.Coprod.inr.range) ∧
+      Function.Injective ⇑(Monoid.CoprodI.lift fun i => (K i).subtype) ∧
+        (Monoid.CoprodI.lift fun i => (K i).subtype).range = H
+def Moldavanskii1163.KuroshSubgroup.{u} : Prop :=
+∀ (A B : Type u) [inst : Group A] [inst_1 : Group B] (H : Subgroup (Monoid.Coprod A B)), KuroshSubgroupAt H
+def Moldavanskii1163.IsProperPower.{u} : {X : Type u} → FreeGroup X → Prop :=
+fun {X} r => ∃ t k, 2 ≤ k ∧ t ^ k = r
+def Moldavanskii1163.IsCycRed.{u} : {X : Type u} → FreeGroup X → Prop :=
+fun {X} r => ∃ L, FreeGroup.IsCyclicallyReduced L ∧ FreeGroup.mk L = r
+def Moldavanskii1163.augIdeal.{u_1, u_2} : (k : Type u_1) →
+  (H : Type u_2) → [inst : CommRing k] → [inst_1 : Group H] → Ideal (MonoidAlgebra k H) :=
+fun k H [CommRing k] [Group H] => RingHom.ker ((MonoidAlgebra.lift k k H) 1)
+'Moldavanskii1163.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.answer_of_mulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.answer'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.answer'_of_mulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.Homological.exists_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.Homological.projective_ker_of_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.Homological.projective_ker_of_projective_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Moldavanskii1163.Homological.projective_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.ModP.injective_of_exact' depends on axioms: [propext]
+'Moldavanskii1163.ModP.exact_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.foxD_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.foxD_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.repModHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.Sanity.c2_premises_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env lean tools/NegativeControl.lean
+tools/NegativeControl.lean:8:51: error: Type mismatch
+  Moldavanskii1163.answer'
+has type
+  Moldavanskii1163.KMSGeneral →
+    Moldavanskii1163.RelationModuleSequence →
+      Moldavanskii1163.LyndonIdentityGeneral → Moldavanskii1163.DunwoodySerre → Moldavanskii1163.OriginalQuestion
+but is expected to have type
+  Moldavanskii1163.OriginalQuestion
+$ python standalone/build.py --check
+Standalone proof matches the modular sources byte for byte.
+$ lake env lean -DwarningAsError=true standalone/Moldavanskii11_63.lean
+'Moldavanskii1163.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moldavanskii1163.answer'' depends on axioms: [propext, Classical.choice, Quot.sound]
+All verification steps passed.

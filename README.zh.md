@@ -9,3 +9,5 @@
 **Lean 验证范围。** 主定理 `answer` 以五组已发表的数学结果为显式前提，包括挠元定理、关系模正合列、Lyndon 恒等定理、无挠群的上同调维数判据和 Kurosh 子群定理。`answer'` 用任意秩的经典结果将前提减为四组。两条定理都保留这些参数。项目附有模块化证明、独立单文件、带版本锁的复算脚本及负对照。[原题定义](proof/Moldavanskii1163/Statement.lean) · [主定理](proof/Moldavanskii1163/Final.lean) · [前提对照](docs/HYPOTHESES.md) · [复算说明](BUILD.md)
 
 Shuo Zhang（SRestia）组织研究并发布工作论文。Claude Fable 5.2 完成数学证明和 Lean 开发，Codex 独立复核并整理英文稿与发布包。本次公开的是项目工作论文。[文献核验](verification/literature-check.md) · [贡献记录](verification/provenance.md)
+
+[Windows 公开克隆复算](verification/public-clone-windows.txt) · [Linux 公开克隆复算](verification/public-clone-linux.txt)
