@@ -2,6 +2,8 @@
 
 [English](README.md) · [Zenodo 预印本 · DOI 10.5281/zenodo.24855517](https://doi.org/10.5281/zenodo.24855517) · [英文论文 PDF](paper/moldavanskii-11-63.pdf) · [中文完整证明](docs/proof.zh.md)
 
+> **项目难度 · v1　66/120 · 4-low**　沿用原评，未纳入[本轮 v2 重评](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)。
+
 **答案是肯定的。** 设单关系群 $G$ 含非平凡有限阶元，$N$ 为其全部有限阶元生成的子群。每个满足 $H\cap N=1$ 的子群 $H$ 都是自由群。原题对 $H$ 和 $G$ 的生成元个数均不作限制。D. I. Moldavanskiĭ 于 1990 年提出此题。[编辑方题面，第 54 页](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt.pdf#page=54)
 
 书面证明比较 $G=\langle X\mid r^n\rangle$ 与商群 $G/N=\langle X\mid r\rangle$ 的两个分解。限制到 $H$ 后二者都是自由分解。比较映射在二维上可被 $n$ 整除，因此对 $p\mid n$，它在模 $p$ 的二维上同调上既为零，又是同构。由此得到 $H$ 在 $\mathbf F_p$ 上的上同调维数至多为一，再由 $H$ 无挠推出自由性。[英文稿源文件](paper/moldavanskii-11-63.tex) · [核查记录](verification/review.md)
@@ -13,6 +15,10 @@ Shuo Zhang（SRestia）组织研究并发布工作论文。Claude Fable 5.2 完�
 [Windows 公开克隆复算](verification/public-clone-windows.txt) · [Linux 公开克隆复算](verification/public-clone-linux.txt)
 
 ## 本项目中的难度评级
+
+### v1 原始评级与分档
+
+第三、四层仍沿用 v1。本题没有 [v2 评分卡](https://github.com/SRestia/ai-for-math-research/blob/main/catalog/scores-v2.md)。
 
 在我们的项目中，这道题评为 **66/120，第 4-low 层**。
 
